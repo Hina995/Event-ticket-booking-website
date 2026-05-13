@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Event Detail — TicketVerse</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Ticket<span>Verse</span></a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/events.html">Events</a></li>
+      <li><a href="/pages/event-detail.html" class="active">Event Detail</a></li>
+      <li><a href="/pages/about.html">About</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+      <li><a href="/pages/payment.html">Payment</a></li>
+      <li><a href="/pages/dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-theme" id="themeToggle">☀️</button>
+      <a href="/pages/login.html" class="btn-nav btn-outline">Login</a>
+      <a href="/pages/signup.html" class="btn-nav btn-fill">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="event-detail-hero">
+      <img src="/sources/image1.jpg" alt="Event" />
+      <div class="event-detail-overlay">
+        <div>
+          <span class="card-category event-detail-badge">🎵 Music</span>
+          <h1 class="event-detail-title">Summer Beats Music Festival</h1>
+          <p class="event-detail-host">Hosted by LiveNation Events &nbsp;·&nbsp; Presented by TicketVerse</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-detail-layout">
+      <div>
+        <div class="event-meta-row">
+          <div class="event-meta-chip">📅 June 15, 2025</div>
+          <div class="event-meta-chip">⏰ 8:00 PM – 2:00 AM</div>
+          <div class="event-meta-chip">📍 Madison Square Garden, NY</div>
+          <div class="event-meta-chip">👥 20,000 Capacity</div>
+          <div class="event-meta-chip">🔞 18+ Event</div>
+        </div>
+
+        <h3 class="event-section-title">About This Event</h3>
+        <p class="event-desc">Summer Beats Music Festival returns for its 8th electrifying year, bringing together the world's hottest DJs, live bands, and musical acts for one unforgettable night at the iconic Madison Square Garden.</p>
+        <p class="event-desc">This year's lineup features over 15 artists across 3 stages, spanning genres from EDM and hip-hop to indie rock and R&amp;B. Doors open at 6:00 PM for VIP guests and 7:00 PM for General Admission.</p>
+        <p class="event-desc">All tickets include access to the main stage, general areas, and two complimentary drinks. VIP ticket holders enjoy exclusive lounge access, front-row viewing, premium catering, and a meet &amp; greet opportunity.</p>
+
+        <h3 class="event-section-title">Artist Lineup</h3>
+        <p class="event-lineup-sub">15 artists · 3 stages · 6 hours of live music</p>
+        <div class="lineup-grid">
+          <div class="lineup-card"><div class="lineup-avatar">🎧</div><div class="lineup-name">DJ Stellar</div><div class="lineup-role">Headliner · Main Stage</div></div>
+          <div class="lineup-card"><div class="lineup-avatar">🎤</div><div class="lineup-name">Nova Ray</div><div class="lineup-role">Headliner · Main Stage</div></div>
+          <div class="lineup-card"><div class="lineup-avatar">🎸</div><div class="lineup-name">The Ecliptics</div><div class="lineup-role">Live Band · Stage 2</div></div>
+          <div class="lineup-card"><div class="lineup-avatar">🎹</div><div class="lineup-name">Lyra Keys</div><div class="lineup-role">Solo Artist · Stage 2</div></div>
+          <div class="lineup-card"><div class="lineup-avatar">🎺</div><div class="lineup-name">Brass Union</div><div class="lineup-role">Live Band · Stage 3</div></div>
+          <div class="lineup-card"><div class="lineup-avatar">🥁</div><div class="lineup-name">Drumvault</div><div class="lineup-role">Percussion · Stage 3</div></div>
+        </div>
+
+        <h3 class="event-section-title-sm">Venue Details</h3>
+        <div class="event-meta-row">
+          <div class="event-meta-chip">🏟️ Madison Square Garden</div>
+          <div class="event-meta-chip">📍 4 Pennsylvania Plaza, NY 10001</div>
+          <div class="event-meta-chip">🚇 Subway: A, C, E, 1, 2, 3</div>
+          <div class="event-meta-chip">🅿️ Parking Available</div>
+        </div>
+        <div class="venue-map">🗺️ Venue Map — Madison Square Garden, New York</div>
+
+        <h3 class="event-section-title-sm">Event Policies</h3>
+        <div class="summary-info-box">
+          <div>🚫 No re-entry after exit</div>
+          <div>🎒 Small bags (under 12"×12") allowed — subject to search</div>
+          <div>📸 Personal cameras OK, no professional equipment</div>
+          <div>🔞 Valid ID required — 18+ event strictly enforced</div>
+          <div>♿ Accessible seating and facilities available</div>
+          <div>🐕 No pets allowed except registered service animals</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="booking-widget">
+          <div class="widget-price">From $89</div>
+          <div class="widget-seats">⚡ Only 142 tickets left!</div>
+          <div class="form-group"><label class="form-label">Ticket Type</label>
+            <select class="form-input" id="widgetTicketType" onchange="updateWidgetTotal()">
+              <option value="89">General Admission — $89</option>
+              <option value="199">VIP Access — $199</option>
+              <option value="399">Backstage Pass — $399</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Number of Tickets</label>
+            <select class="form-input" id="widgetQty" onchange="updateWidgetTotal()">
+              <option value="1">1 Ticket</option>
+              <option value="2">2 Tickets</option>
+              <option value="3">3 Tickets</option>
+              <option value="4">4 Tickets</option>
+              <option value="5">5 Tickets</option>
+            </select>
+          </div>
+          <div class="widget-divider"></div>
+          <div class="widget-info-row"><span id="widgetLineLabel">General × 1</span><strong id="widgetLinePrice">$89.00</strong></div>
+          <div class="widget-info-row"><span>Booking Fee</span><strong>$6.00</strong></div>
+          <div class="widget-info-row"><span>Tax</span><strong id="widgetTax">$7.60</strong></div>
+          <div class="widget-divider"></div>
+          <div class="widget-total-row"><span>Total</span><strong id="widgetTotal">$102.60</strong></div>
+          <a href="/pages/payment.html" class="btn-auth">🎟️ &nbsp; Book This Event</a>
+          <button class="btn-secondary btn-hero" id="wishlistBtn" onclick="addDetailToWishlist()">❤️ &nbsp; Add to Wishlist</button>
+          <div class="widget-divider"></div>
+          <div class="summary-info-box">
+            <div>✅ Instant ticket delivery via email</div>
+            <div>🔄 Free cancellation before June 13, 2025</div>
+            <div>📲 Mobile tickets accepted</div>
+            <div>🛡️ Buyer Protection Guarantee</div>
+          </div>
+          <div class="widget-divider"></div>
+          <div class="widget-share-label">Share this event</div>
+          <div class="footer-socials widget-socials"><a href="#" class="social-icon">🐦</a><a href="#" class="social-icon">📘</a><a href="#" class="social-icon">📸</a><a href="#" class="social-icon">🔗</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo">Ticket<span>Verse</span></div><p>The world's most trusted event booking platform.</p></div>
+      <div class="footer-col"><h4>Explore</h4><a href="/pages/events.html">All Events</a><a href="/pages/events.html">Concerts</a><a href="/pages/events.html">Sports</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="/pages/about.html">About Us</a><a href="/pages/contact.html">Contact</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Support</h4><a href="#">Help Center</a><a href="#">Refund Policy</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TicketVerse. All rights reserved.</p>
+      <div class="footer-socials"><a href="#" class="social-icon">🐦</a><a href="#" class="social-icon">📘</a><a href="#" class="social-icon">📸</a><a href="#" class="social-icon">▶️</a></div>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

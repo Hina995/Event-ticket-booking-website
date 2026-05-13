@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TicketVerse — Home</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Ticket<span>Verse</span></a>
+    <ul class="nav-links">
+      <li><a href="/index.html" class="active">Home</a></li>
+      <li><a href="./pages/events.html">Events</a></li>
+      <li><a href="./pages/event-detail.html">Event Details</a></li>
+      <li><a href="./pages/about.html">About</a></li>
+      <li><a href="./pages/contact.html">Contact</a></li>
+      <li><a href="./pages/payment.html">Payment</a></li>
+      <li><a href="./pages/dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-theme" id="themeToggle">☀️</button>
+      <a href="./pages/login.html" class="btn-nav btn-outline">Login</a>
+      <a href="./pages/signup.html" class="btn-nav btn-fill">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content fade-up">
+        <div class="hero-badge">🎟️ &nbsp; #1 Event Booking Platform</div>
+        <h1 class="hero-title">Discover &amp; Book<br><em>Unforgettable</em> Events</h1>
+        <p class="hero-sub">From world-class concerts to exclusive galas — find, book, and enjoy the events that matter to you. Instant tickets, zero hassle.</p>
+        <div class="hero-cta">
+          <a href="./pages/events.html" class="btn-hero btn-primary">Browse Events</a>
+          <a href="./pages/signup.html" class="btn-hero btn-secondary">Create Account</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num">50K+</div><div class="stat-label">Events Listed</div></div>
+          <div><div class="stat-num">2M+</div><div class="stat-label">Tickets Sold</div></div>
+          <div><div class="stat-num">180+</div><div class="stat-label">Cities Covered</div></div>
+          <div><div class="stat-num">4.9★</div><div class="stat-label">User Rating</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">Hot Right Now</span>
+        <h2 class="section-title">Featured Events</h2>
+        <p class="section-sub">Hand-picked events happening near you this week</p>
+      </div>
+      <div class="events-grid">
+        <div class="event-card" data-category="music">
+          <div class="card-img-wrap">
+            <img src="/sources/image1.jpg" alt="Concert" />
+            <span class="card-category">Music</span>
+          </div>
+          <div class="card-body">
+            <div class="card-date">📅 June 15, 2025 &nbsp;|&nbsp; 8:00 PM</div>
+            <div class="card-title">Summer Beats Music Festival</div>
+            <div class="card-location">📍 Madison Square Garden, New York</div>
+            <div class="card-footer">
+              <div class="card-price">$89 <span>/ ticket</span></div>
+              <a href="./pages/event-detail.html" class="btn-book">View &amp; Book</a>
+            </div>
+          </div>
+        </div>
+        <div class="event-card" data-category="tech">
+          <div class="card-img-wrap">
+            <img src="/sources/image2.jpg" alt="Tech" />
+            <span class="card-category">Tech</span>
+          </div>
+          <div class="card-body">
+            <div class="card-date">📅 July 2, 2025 &nbsp;|&nbsp; 9:00 AM</div>
+            <div class="card-title">Global Tech Innovation Summit</div>
+            <div class="card-location">📍 Silicon Valley Convention Center</div>
+            <div class="card-footer">
+              <div class="card-price">$199 <span>/ ticket</span></div>
+              <a href="./pages/event-detail.html" class="btn-book">View &amp; Book</a>
+            </div>
+          </div>
+        </div>
+        <div class="event-card" data-category="sports">
+          <div class="card-img-wrap">
+            <img src="/sources/image3.jpg" alt="Sports" />
+            <span class="card-category">Sports</span>
+          </div>
+          <div class="card-body">
+            <div class="card-date">📅 July 20, 2025 &nbsp;|&nbsp; 7:00 PM</div>
+            <div class="card-title">Championship Finals Night</div>
+            <div class="card-location">📍 National Stadium, Chicago</div>
+            <div class="card-footer">
+              <div class="card-price">$55 <span>/ ticket</span></div>
+              <a href="./pages/event-detail.html" class="btn-book">View &amp; Book</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">Explore Categories</span>
+        <h2 class="section-title">Every Experience Awaits</h2>
+        <p class="section-sub">Dive into a world of music, arts, culture, and sports</p>
+      </div>
+      <div class="image-cards-grid">
+        <div class="img-card">
+          <img src="/sources/image4.jpg" alt="Concert" />
+          <div class="img-card-overlay">
+            <span class="img-card-tag">Live Music</span>
+            <div class="img-card-title">Feel the Music</div>
+            <div class="img-card-sub">300+ concerts this season</div>
+          </div>
+        </div>
+        <div class="img-card">
+          <img src="/sources/image5.jpg" alt="Gala" />
+          <div class="img-card-overlay">
+            <span class="img-card-tag">Galas &amp; Parties</span>
+            <div class="img-card-title">Exclusive Venues</div>
+            <div class="img-card-sub">Premium access, premium moments</div>
+          </div>
+        </div>
+        <div class="img-card">
+          <img src="/sources/image6.jpg" alt="City" />
+          <div class="img-card-overlay">
+            <span class="img-card-tag">City Events</span>
+            <div class="img-card-title">Your City, Your Scene</div>
+            <div class="img-card-sub">Local events in 180+ cities</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Ticket<span>Verse</span></div>
+        <p>The world's most trusted event booking platform. Discover live events, book tickets instantly, and create memories that last a lifetime.</p>
+      </div>
+      <div class="footer-col"><h4>Explore</h4><a href="./pages/events.html">All Events</a><a href="./pages/events.html">Concerts</a><a href="./pages/events.html">Sports</a><a href="./pages/events.html">Conferences</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="./pages/about.html">About Us</a><a href="./pages/contact.html">Contact</a><a href="#">Careers</a><a href="#">Press Kit</a></div>
+      <div class="footer-col"><h4>Support</h4><a href="#">Help Center</a><a href="#">Refund Policy</a><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TicketVerse. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-icon">🐦</a>
+        <a href="#" class="social-icon">📘</a>
+        <a href="#" class="social-icon">📸</a>
+        <a href="#" class="social-icon">▶️</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

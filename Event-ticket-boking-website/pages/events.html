@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Events — TicketVerse</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Ticket<span>Verse</span></a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/events.html" class="active">Events</a></li>
+      <li><a href="/pages/event-detail.html">Event Detail</a></li>
+      <li><a href="/pages/about.html">About</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+      <li><a href="/pages/payment.html">Payment</a></li>
+      <li><a href="/pages/dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-theme" id="themeToggle">☀️</button>
+      <a href="/pages/login.html" class="btn-nav btn-outline">Login</a>
+      <a href="/pages/signup.html" class="btn-nav btn-fill">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">Browse All</span>
+        <h2 class="section-title">Upcoming Events</h2>
+        <p class="section-sub">Filter by category or search for your favourite events</p>
+      </div>
+      <div class="filters-bar">
+        <button class="filter-btn active" data-filter="all">All Events</button>
+        <button class="filter-btn" data-filter="music">🎵 Music</button>
+        <button class="filter-btn" data-filter="tech">💻 Tech</button>
+        <button class="filter-btn" data-filter="sports">🏆 Sports</button>
+        <button class="filter-btn" data-filter="art">🎨 Art</button>
+        <button class="filter-btn" data-filter="food">🍽️ Food</button>
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search events..." />
+        </div>
+      </div>
+      <div class="events-grid" id="eventsGrid">
+        <div class="event-card" data-category="music">
+          <div class="card-img-wrap"><img src="/sources/image1.jpg" alt="Music" /><span class="card-category">Music</span></div>
+          <div class="card-body">
+            <div class="card-date">📅 June 15, 2025 &nbsp;|&nbsp; 8:00 PM</div>
+            <div class="card-title">Summer Beats Music Festival</div>
+            <div class="card-location">📍 Madison Square Garden, NY</div>
+            <div class="card-footer">
+              <div class="card-price">$89 <span>/ ticket</span></div>
+              <div class="btn-book" onclick="addToWishlist('Summer Beats Music Festival','June 15, 2025','Madison Square Garden, NY',89,'🎵')">❤️ Wishlist</div>
+            </div>
+          </div>
+        </div>
+        <div class="event-card" data-category="tech">
+          <div class="card-img-wrap"><img src="/sources/image2.jpg" alt="Tech" /><span class="card-category">Tech</span></div>
+          <div class="card-body">
+            <div class="card-date">📅 July 2, 2025 &nbsp;|&nbsp; 9:00 AM</div>
+            <div class="card-title">Global Tech Innovation Summit</div>
+            <div class="card-location">📍 Silicon Valley, CA</div>
+            <div class="card-footer">
+              <div class="card-price">$199 <span>/ ticket</span></div>
+              <div class="btn-book" onclick="addToWishlist('Global Tech Innovation Summit','July 2, 2025','Silicon Valley, CA',199,'💻')">❤️ Wishlist</div>
+            </div>
+          </div>
+        </div>
+        <div class="event-card" data-category="sports">
+          <div class="card-img-wrap"><img src="/sources/image3.jpg" alt="Sports" /><span class="card-category">Sports</span></div>
+          <div class="card-body">
+            <div class="card-date">📅 July 20, 2025 &nbsp;|&nbsp; 7:00 PM</div>
+            <div class="card-title">Championship Finals Night</div>
+            <div class="card-location">📍 National Stadium, Chicago</div>
+            <div class="card-footer">
+              <div class="card-price">$55 <span>/ ticket</span></div>
+              <div class="btn-book" onclick="addToWishlist('Championship Finals Night','July 20, 2025','National Stadium, Chicago',55,'🏆')">❤️ Wishlist</div>
+            </div>
+          </div>
+        </div>
+        <div class="event-card" data-category="art">
+          <div class="card-img-wrap"><img src="/sources/image4.jpg" alt="Art" /><span class="card-category">Art</span></div>
+          <div class="card-body">
+            <div class="card-date">📅 August 5, 2025 &nbsp;|&nbsp; 6:00 PM</div>
+            <div class="card-title">Modern Art Gala &amp; Exhibition</div>
+            <div class="card-location">📍 MoMA, New York</div>
+            <div class="card-footer">
+              <div class="card-price">$45 <span>/ ticket</span></div>
+              <div class="btn-book" onclick="addToWishlist('Modern Art Gala & Exhibition','August 5, 2025','MoMA, New York',45,'🎨')">❤️ Wishlist</div>
+            </div>
+          </div>
+        </div>
+        <div class="event-card" data-category="food">
+          <div class="card-img-wrap"><img src="/sources/image5.jpg" alt="Food" /><span class="card-category">Food</span></div>
+          <div class="card-body">
+            <div class="card-date">📅 August 18, 2025 &nbsp;|&nbsp; 12:00 PM</div>
+            <div class="card-title">International Food &amp; Wine Festival</div>
+            <div class="card-location">📍 Grant Park, Chicago</div>
+            <div class="card-footer">
+              <div class="card-price">$35 <span>/ ticket</span></div>
+              <div class="btn-book" onclick="addToWishlist('International Food & Wine Festival','August 18, 2025','Grant Park, Chicago',35,'🍽️')">❤️ Wishlist</div>
+            </div>
+          </div>
+        </div>
+        <div class="event-card" data-category="music">
+          <div class="card-img-wrap"><img src="/sources/image6.jpg" alt="Concert" /><span class="card-category">Music</span></div>
+          <div class="card-body">
+            <div class="card-date">📅 September 3, 2025 &nbsp;|&nbsp; 9:00 PM</div>
+            <div class="card-title">Neon Nights Electronic Concert</div>
+            <div class="card-location">📍 The Fonda Theatre, LA</div>
+            <div class="card-footer">
+              <div class="card-price">$75 <span>/ ticket</span></div>
+              <div class="btn-book" onclick="addToWishlist('Neon Nights Electronic Concert','September 3, 2025','The Fonda Theatre, LA',75,'🎵')">❤️ Wishlist</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo">Ticket<span>Verse</span></div><p>The world's most trusted event booking platform.</p></div>
+      <div class="footer-col"><h4>Explore</h4><a href="/pages/events.html">All Events</a><a href="/pages/events.html">Concerts</a><a href="/pages/events.html">Sports</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="/pages/about.html">About Us</a><a href="/pages/contact.html">Contact</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Support</h4><a href="#">Help Center</a><a href="#">Refund Policy</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TicketVerse. All rights reserved.</p>
+      <div class="footer-socials"><a href="#" class="social-icon">🐦</a><a href="#" class="social-icon">📘</a><a href="#" class="social-icon">📸</a><a href="#" class="social-icon">▶️</a></div>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

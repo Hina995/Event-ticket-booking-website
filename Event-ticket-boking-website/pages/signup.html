@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up — TicketVerse</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Ticket<span>Verse</span></a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/events.html">Events</a></li>
+      <li><a href="/pages/event-detail.html">Event Detail</a></li>
+      <li><a href="/pages/about.html">About</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+      <li><a href="/pages/payment.html">Payment</a></li>
+      <li><a href="/pages/dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-theme" id="themeToggle">☀️</button>
+      <a href="/pages/login.html" class="btn-nav btn-outline">Login</a>
+      <a href="/pages/signup.html" class="btn-nav btn-fill">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="auth-wrapper">
+      <div class="auth-left">
+        <div class="auth-promo">
+          <h2>Join 2 Million+ Event Lovers</h2>
+          <p>Create your free TicketVerse account and get instant access to thousands of live events around the world.</p>
+          <div class="promo-feature"><div class="promo-icon">🌍</div><div class="promo-text"><strong>180+ Cities</strong><span>Events happening near you every day</span></div></div>
+          <div class="promo-feature"><div class="promo-icon">💳</div><div class="promo-text"><strong>Secure Payments</strong><span>Multiple payment options, fully encrypted</span></div></div>
+          <div class="promo-feature"><div class="promo-icon">🎁</div><div class="promo-text"><strong>New Member Bonus</strong><span>Get 10% off your first booking</span></div></div>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-box">
+          <div class="auth-title">Create Account</div>
+          <p class="auth-subtitle">Already have an account? <a href="/pages/login.html">Sign in here</a></p>
+          <div class="social-auth">
+            <button class="btn-social" id="googleSignup">🇬 &nbsp; Google</button>
+            <button class="btn-social" id="fbSignup">📘 &nbsp; Facebook</button>
+          </div>
+          <div class="divider"><span>or sign up with email</span></div>
+          <form id="signupForm">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" id="firstName" placeholder="John" required /></div>
+              <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" id="lastName" placeholder="Doe" required /></div>
+            </div>
+            <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" id="signEmail" placeholder="you@email.com" required /></div>
+            <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" type="tel" id="phone" placeholder="+1 (555) 000-0000" /></div>
+            <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" id="signPass" placeholder="Min. 8 characters" required /></div>
+            <div class="form-group"><label class="form-label">Confirm Password</label><input class="form-input" type="password" id="signConfirm" placeholder="Repeat your password" required /></div>
+            <div class="form-check">
+              <input type="checkbox" id="agreeTerms" required />
+              <label for="agreeTerms">I agree to the Terms of Service and Privacy Policy</label>
+            </div>
+            <button type="submit" class="btn-auth">Create My Free Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo">Ticket<span>Verse</span></div><p>The world's most trusted event booking platform.</p></div>
+      <div class="footer-col"><h4>Explore</h4><a href="/pages/events.html">All Events</a><a href="/pages/events.html">Concerts</a><a href="/pages/events.html">Sports</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="/pages/about.html">About Us</a><a href="/pages/contact.html">Contact</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Support</h4><a href="#">Help Center</a><a href="#">Refund Policy</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TicketVerse. All rights reserved.</p>
+      <div class="footer-socials"><a href="#" class="social-icon">🐦</a><a href="#" class="social-icon">📘</a><a href="#" class="social-icon">📸</a><a href="#" class="social-icon">▶️</a></div>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment — TicketVerse</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Ticket<span>Verse</span></a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/events.html">Events</a></li>
+      <li><a href="/pages/event-detail.html">Event Detail</a></li>
+      <li><a href="/pages/about.html">About</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+      <li><a href="/pages/payment.html" class="active">Payment</a></li>
+      <li><a href="/pages/dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-theme" id="themeToggle">☀️</button>
+      <a href="/pages/login.html" class="btn-nav btn-outline">Login</a>
+      <a href="/pages/signup.html" class="btn-nav btn-fill">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">Secure Checkout</span>
+        <h2 class="section-title">Complete Your Payment</h2>
+        <p class="section-sub">Your transaction is encrypted and 100% secure</p>
+      </div>
+      <div class="payment-layout">
+        <div class="payment-form-box">
+          <div class="pay-step-label">Step 1 — Personal Details</div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" id="payFirst" placeholder="John" /></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" id="payLast" placeholder="Doe" /></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" id="payEmail" placeholder="john@email.com" /></div>
+          <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" type="tel" id="payPhone" placeholder="+1 (555) 000-0000" /></div>
+
+          <div class="pay-step-label pay-step-label-top">Step 2 — Ticket Selection</div>
+          <div class="ticket-select-row">
+            <div class="ticket-type-card" id="card-gen" onclick="selectTicket('gen')">
+              <div class="ttype-name">General Admission</div>
+              <div class="ttype-price">$89</div>
+              <div class="ttype-desc">Standing area, full access to all stages</div>
+              <div class="qty-control"><button class="qty-btn" onclick="event.stopPropagation();changeQty('gen',-1)">−</button><span class="qty-val" id="gen">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty('gen',1)">+</button></div>
+            </div>
+            <div class="ticket-type-card selected-ticket" id="card-vip" onclick="selectTicket('vip')">
+              <div class="ttype-name">VIP Access</div>
+              <div class="ttype-price">$199</div>
+              <div class="ttype-desc">Front row, lounge access, free drinks</div>
+              <div class="qty-control"><button class="qty-btn" onclick="event.stopPropagation();changeQty('vip',-1)">−</button><span class="qty-val" id="vip">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty('vip',1)">+</button></div>
+            </div>
+            <div class="ticket-type-card" id="card-back" onclick="selectTicket('back')">
+              <div class="ttype-name">Backstage Pass</div>
+              <div class="ttype-price">$399</div>
+              <div class="ttype-desc">Meet &amp; greet, exclusive backstage tour</div>
+              <div class="qty-control"><button class="qty-btn" onclick="event.stopPropagation();changeQty('back',-1)">−</button><span class="qty-val" id="back">0</span><button class="qty-btn" onclick="event.stopPropagation();changeQty('back',1)">+</button></div>
+            </div>
+          </div>
+
+          <div class="pay-step-label pay-step-label-top">Step 3 — Payment Method</div>
+          <div class="pay-methods">
+            <div class="pay-method active-method" id="pm-card" onclick="selectMethod('card')">💳 Credit / Debit Card</div>
+            <div class="pay-method" id="pm-paypal" onclick="selectMethod('paypal')">📱 PayPal</div>
+            <div class="pay-method" id="pm-apple" onclick="selectMethod('apple')">🍎 Apple Pay</div>
+            <div class="pay-method" id="pm-crypto" onclick="selectMethod('crypto')">₿ Crypto</div>
+          </div>
+
+          <div id="cardFields">
+            <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" type="text" placeholder="1234 5678 9012 3456" maxlength="19" id="cardNum" /></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Expiry Date</label><input class="form-input" type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" /></div>
+              <div class="form-group"><label class="form-label">CVV</label><input class="form-input" type="text" id="cardCvv" placeholder="•••" maxlength="3" /></div>
+            </div>
+            <div class="form-group"><label class="form-label">Name on Card</label><input class="form-input" type="text" id="cardName" placeholder="John Doe" /></div>
+          </div>
+          <div id="altPayField"></div>
+
+          <div class="pay-save-check">
+            <input type="checkbox" id="savePay" />
+            <label for="savePay">Save payment info for future bookings</label>
+          </div>
+          <button class="btn-auth" id="payNowBtn" onclick="processPayment()">🔒 &nbsp; Pay Now &amp; Confirm Booking</button>
+          <div class="pay-trust-row">
+            <span>🔐 256-bit SSL</span><span>✅ PCI Compliant</span><span>💯 Secure Checkout</span><span>🔄 Free Cancellation</span>
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <div class="summary-title">Order Summary</div>
+          <div class="summary-event-card">
+            <img src="/sources/image1.jpg" alt="Event" />
+            <div class="summary-event-info">
+              <div class="summary-event-name">Summer Beats Music Festival</div>
+              <div class="summary-event-meta">📅 June 15, 2025</div>
+              <div class="summary-event-meta">📍 Madison Square Garden, NY</div>
+            </div>
+          </div>
+          <div id="summaryLines"></div>
+          <div class="summary-divider"></div>
+          <div class="summary-total"><span>Total</span><span id="summaryTotal">$323.20</span></div>
+          <div class="promo-row">
+            <input class="form-input" type="text" placeholder="Promo code" id="promoInput" />
+            <button class="btn-book" onclick="applyPromo()">Apply</button>
+          </div>
+          <div class="summary-info-box">
+            <div>🎟️ Tickets delivered instantly to your email</div>
+            <div>📲 Mobile tickets accepted at venue gate</div>
+            <div>🔄 Free cancellation up to 48 hrs before event</div>
+            <div>🎁 10% off your next booking after purchase</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo">Ticket<span>Verse</span></div><p>The world's most trusted event booking platform.</p></div>
+      <div class="footer-col"><h4>Explore</h4><a href="/pages/events.html">All Events</a><a href="/pages/events.html">Concerts</a><a href="/pages/events.html">Sports</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="/pages/about.html">About Us</a><a href="/pages/contact.html">Contact</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Support</h4><a href="#">Help Center</a><a href="#">Refund Policy</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TicketVerse. All rights reserved.</p>
+      <div class="footer-socials"><a href="#" class="social-icon">🐦</a><a href="#" class="social-icon">📘</a><a href="#" class="social-icon">📸</a><a href="#" class="social-icon">▶️</a></div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

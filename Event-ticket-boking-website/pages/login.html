@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — TicketVerse</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Ticket<span>Verse</span></a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/events.html">Events</a></li>
+      <li><a href="/pages/event-detail.html">Event Detail</a></li>
+      <li><a href="/pages/about.html">About</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+      <li><a href="/pages/payment.html">Payment</a></li>
+      <li><a href="/pages/dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-theme" id="themeToggle">☀️</button>
+      <a href="/pages/login.html" class="btn-nav btn-outline">Login</a>
+      <a href="/pages/signup.html" class="btn-nav btn-fill">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="auth-wrapper">
+      <div class="auth-left">
+        <div class="auth-promo">
+          <h2>Welcome Back to TicketVerse</h2>
+          <p>Sign in to access your tickets, manage bookings, and discover new events near you.</p>
+          <div class="promo-feature"><div class="promo-icon">🎟️</div><div class="promo-text"><strong>Instant Digital Tickets</strong><span>Download and present tickets from your phone</span></div></div>
+          <div class="promo-feature"><div class="promo-icon">🔔</div><div class="promo-text"><strong>Event Reminders</strong><span>Never miss an event with smart alerts</span></div></div>
+          <div class="promo-feature"><div class="promo-icon">🛡️</div><div class="promo-text"><strong>Secure &amp; Trusted</strong><span>Your payment and data is always protected</span></div></div>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-box">
+          <div class="auth-title">Sign In</div>
+          <p class="auth-subtitle">Don't have an account? <a href="/pages/signup.html">Create one free</a></p>
+          <div class="social-auth">
+            <button class="btn-social" id="googleLogin">🇬 &nbsp; Google</button>
+            <button class="btn-social" id="fbLogin">📘 &nbsp; Facebook</button>
+          </div>
+          <div class="divider"><span>or continue with email</span></div>
+          <form id="loginForm">
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">Email Address</label>
+              <input class="form-input" type="email" id="loginEmail" placeholder="you@email.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loginPass">Password</label>
+              <input class="form-input" type="password" id="loginPass" placeholder="Enter your password" required />
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="rememberMe" />
+              <label for="rememberMe">Remember me for 30 days</label>
+            </div>
+            <button type="submit" class="btn-auth">Sign In to TicketVerse</button>
+          </form>
+          <p class="auth-subtitle-center"><a href="#" id="forgotPass">Forgot your password?</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay" id="forgotModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeForgot">✕</button>
+      <div class="modal-title">Reset Password</div>
+      <div class="form-group">
+        <label class="form-label">Enter your email</label>
+        <input class="form-input" type="email" id="resetEmail" placeholder="you@email.com" />
+      </div>
+      <button class="btn-auth" id="sendReset">Send Reset Link</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo">Ticket<span>Verse</span></div><p>The world's most trusted event booking platform.</p></div>
+      <div class="footer-col"><h4>Explore</h4><a href="/pages/events.html">All Events</a><a href="/pages/events.html">Concerts</a><a href="/pages/events.html">Sports</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="/pages/about.html">About Us</a><a href="/pages/contact.html">Contact</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Support</h4><a href="#">Help Center</a><a href="#">Refund Policy</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TicketVerse. All rights reserved.</p>
+      <div class="footer-socials"><a href="#" class="social-icon">🐦</a><a href="#" class="social-icon">📘</a><a href="#" class="social-icon">📸</a><a href="#" class="social-icon">▶️</a></div>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — TicketVerse</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/index.html" class="nav-logo">Ticket<span>Verse</span></a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/events.html">Events</a></li>
+      <li><a href="/pages/event-detail.html">Event Detail</a></li>
+      <li><a href="/pages/about.html">About</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+      <li><a href="/pages/payment.html">Payment</a></li>
+      <li><a href="/pages/dashboard.html" class="active">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-theme" id="themeToggle">☀️</button>
+      <a href="/pages/login.html" class="btn-nav btn-outline">Logout</a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebarAvatar">HI</div>
+          <div><div class="user-name" id="sidebarName">Hina Imran</div><div class="user-email" id="sidebarEmail">hina@gmail.com</div></div>
+        </div>
+        <div class="sidebar-nav-label">Stock Management</div>
+        <button class="sidebar-link active" onclick="showSection('stock')"><span class="sidebar-icon">📦</span> View All Stock</button>
+        <button class="sidebar-link" onclick="showSection('insert')"><span class="sidebar-icon">➕</span> Insert New Stock</button>
+        <button class="sidebar-link" onclick="showSection('update')"><span class="sidebar-icon">✏️</span> Update Stock</button>
+        <button class="sidebar-link" onclick="showSection('delete')"><span class="sidebar-icon">🗑️</span> Delete Stock</button>
+        <button class="sidebar-link" onclick="showSection('reports')"><span class="sidebar-icon">📊</span> Stock Reports</button>
+        <button class="sidebar-link" onclick="showSection('analytics')"><span class="sidebar-icon">📈</span> Analytics</button>
+        <div class="sidebar-nav-label sidebar-nav-label-mt">Event Management</div>
+        <button class="sidebar-link" onclick="showSection('tickets')"><span class="sidebar-icon">🎟️</span> My Tickets</button>
+        <a href="/pages/events.html" class="sidebar-link"><span class="sidebar-icon">🔍</span> Browse Events</a>
+        <button class="sidebar-link" onclick="showSection('wishlist')"><span class="sidebar-icon">❤️</span> Wishlist</button>
+        <button class="sidebar-link" onclick="showSection('calendar')"><span class="sidebar-icon">📅</span> Calendar</button>
+        <a href="/pages/payment.html" class="sidebar-link"><span class="sidebar-icon">💳</span> Payments</a>
+        <button class="sidebar-link" onclick="showSection('cart')"><span class="sidebar-icon">🛒</span> Cart</button>
+        <div class="sidebar-nav-label sidebar-nav-label-mt">Account</div>
+        <button class="sidebar-link" onclick="showSection('profile')"><span class="sidebar-icon">👤</span> Profile Settings</button>
+        <button class="sidebar-link" onclick="showSection('notifications')"><span class="sidebar-icon">🔔</span> Notifications</button>
+        <button class="sidebar-link" onclick="showSection('export')"><span class="sidebar-icon">📤</span> Export Data</button>
+        <a href="/pages/contact.html" class="sidebar-link"><span class="sidebar-icon">📞</span> Support</a>
+        <a href="/pages/login.html" class="sidebar-link"><span class="sidebar-icon">🚪</span> Logout</a>
+      </aside>
+
+      <main class="dashboard-main">
+        <div class="dash-header">
+          <div class="dash-greeting">Stock &amp; Event Dashboard 📦</div>
+          <div class="dash-date" id="dashDate"></div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-card-icon">📦</div><div class="stat-card-num" id="totalStockCount">0</div><div class="stat-card-label">Total Stock Items</div></div>
+          <div class="stat-card"><div class="stat-card-icon">🎟️</div><div class="stat-card-num" id="totalTicketsCount">0</div><div class="stat-card-label">Tickets in Stock</div></div>
+          <div class="stat-card"><div class="stat-card-icon">⚠️</div><div class="stat-card-num" id="lowStockCount">0</div><div class="stat-card-label">Low Stock Alerts</div></div>
+          <div class="stat-card"><div class="stat-card-icon">💰</div><div class="stat-card-num" id="totalValueCount">$0</div><div class="stat-card-label">Total Stock Value</div></div>
+        </div>
+
+        <!-- STOCK VIEW -->
+        <div class="dash-section active" id="section-stock">
+          <div class="dash-action-grid">
+            <div class="action-card ac-view" onclick="showSection('stock')"><div class="action-icon">📋</div><div class="action-label">View All Stock</div><div class="action-count" id="actionStockCount">0</div></div>
+            <div class="action-card ac-insert" onclick="showSection('insert')"><div class="action-icon">➕</div><div class="action-label">Insert New Stock</div><div class="action-count">Add</div></div>
+            <div class="action-card ac-update" onclick="showSection('update')"><div class="action-icon">✏️</div><div class="action-label">Update Stock</div><div class="action-count">Edit</div></div>
+            <div class="action-card ac-delete" onclick="showSection('delete')"><div class="action-icon">🗑️</div><div class="action-label">Delete Stock</div><div class="action-count">Remove</div></div>
+          </div>
+
+          <div class="chart-section">
+            <div class="chart-box">
+              <div class="chart-title">📊 Monthly Ticket Sales</div>
+              <div class="bar-chart" id="barChart"></div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title">🍩 Stock by Category</div>
+              <div class="donut-wrap">
+                <svg class="donut-svg" viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--bg3)" stroke-width="3.8"/>
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#e94560" stroke-width="3.8" stroke-dasharray="40 60" stroke-dashoffset="25" stroke-linecap="round"/>
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#f5a623" stroke-width="3.8" stroke-dasharray="25 75" stroke-dashoffset="-15" stroke-linecap="round"/>
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#2ed573" stroke-width="3.8" stroke-dasharray="20 80" stroke-dashoffset="-40" stroke-linecap="round"/>
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#3498db" stroke-width="3.8" stroke-dasharray="15 85" stroke-dashoffset="-60" stroke-linecap="round"/>
+                </svg>
+                <div class="donut-legend">
+                  <div class="legend-row"><div class="legend-dot dot-red"></div> Music — 40%</div>
+                  <div class="legend-row"><div class="legend-dot dot-orange"></div> Sports — 25%</div>
+                  <div class="legend-row"><div class="legend-dot dot-green"></div> Tech — 20%</div>
+                  <div class="legend-row"><div class="legend-dot dot-blue"></div> Arts — 15%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-header-row">
+            <div class="panel-title">📦 All Stock Records</div>
+            <button class="btn-book" onclick="showSection('insert')">+ Add New</button>
+          </div>
+          <div class="stock-table-wrap">
+            <table class="stock-table">
+              <thead><tr><th>#</th><th>Event Name</th><th>Category</th><th>Tickets</th><th>Price</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="stockTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel-header-row">
+            <div class="panel-title">🕐 Recent Activity Log</div>
+          </div>
+          <div class="activity-list" id="activityList"></div>
+        </div>
+
+        <!-- INSERT STOCK -->
+        <div class="dash-section" id="section-insert">
+          <div class="dash-panel">
+            <div class="panel-header"><div class="panel-title">➕ Insert New Stock Record</div></div>
+            <div class="dash-panel-body">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Event Name</label><input class="form-input" type="text" id="insName" placeholder="e.g. Jazz Night 2025" /></div>
+                <div class="form-group"><label class="form-label">Category</label><select class="form-input" id="insCat"><option>🎵 Music</option><option>💻 Tech</option><option>🏆 Sports</option><option>🎨 Arts</option><option>🍽️ Food</option></select></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Ticket Price ($)</label><input class="form-input" type="number" id="insPrice" placeholder="89" /></div>
+                <div class="form-group"><label class="form-label">Tickets Available</label><input class="form-input" type="number" id="insQty" placeholder="200" /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Event Date</label><input class="form-input" type="date" id="insDate" /></div>
+                <div class="form-group"><label class="form-label">Venue / Location</label><input class="form-input" type="text" id="insVenue" placeholder="e.g. Madison Square Garden" /></div>
+              </div>
+              <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="insDesc" rows="3" placeholder="Brief description..."></textarea></div>
+              <button class="btn-book" onclick="insertStock()">➕ &nbsp; Insert Record</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPDATE STOCK -->
+        <div class="dash-section" id="section-update">
+          <div class="dash-panel">
+            <div class="panel-header"><div class="panel-title">✏️ Update Stock Record</div></div>
+            <div class="dash-panel-body">
+              <div class="form-group"><label class="form-label">Select Record to Update</label><select class="form-input" id="updSelect" onchange="loadUpdateForm()"></select></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Event Name</label><input class="form-input" type="text" id="updName" placeholder="Event Name" /></div>
+                <div class="form-group"><label class="form-label">Category</label><select class="form-input" id="updCat"><option>🎵 Music</option><option>💻 Tech</option><option>🏆 Sports</option><option>🎨 Arts</option><option>🍽️ Food</option></select></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Updated Price ($)</label><input class="form-input" type="number" id="updPrice" placeholder="89" /></div>
+                <div class="form-group"><label class="form-label">Updated Stock Qty</label><input class="form-input" type="number" id="updQty" placeholder="200" /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Updated Status</label><select class="form-input" id="updStatus"><option>Active</option><option>Low Stock</option><option>Sold Out</option><option>Cancelled</option></select></div>
+                <div class="form-group"><label class="form-label">Updated Date</label><input class="form-input" type="date" id="updDate" /></div>
+              </div>
+              <button class="btn-book" onclick="updateStock()">✏️ &nbsp; Update Record</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DELETE STOCK -->
+        <div class="dash-section" id="section-delete">
+          <div class="dash-panel">
+            <div class="panel-header"><div class="panel-title">🗑️ Delete Stock Record</div></div>
+            <div class="dash-panel-body">
+              <div class="form-group"><label class="form-label">Select Record to Delete</label><select class="form-input" id="delSelect"></select></div>
+              <div class="summary-info-box">⚠️ Warning: Deleting a stock record is permanent and cannot be undone.</div>
+              <button class="btn-book" onclick="deleteStock()">🗑️ &nbsp; Confirm Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORTS -->
+        <div class="dash-section" id="section-reports">
+          <div class="report-grid" id="reportsGrid"></div>
+        </div>
+
+        <!-- ANALYTICS -->
+        <div class="dash-section" id="section-analytics">
+          <div class="analytics-grid" id="analyticsGrid"></div>
+          <div class="chart-box">
+            <div class="chart-title">📊 Revenue by Category</div>
+            <div class="bar-chart" id="analyticsChart"></div>
+          </div>
+        </div>
+
+        <!-- MY TICKETS -->
+        <div class="dash-section" id="section-tickets">
+          <div class="panel-header-row">
+            <div class="panel-title">🎟️ My Tickets</div>
+          </div>
+          <div class="my-tickets-grid" id="myTicketsGrid"></div>
+        </div>
+
+        <!-- WISHLIST -->
+        <div class="dash-section" id="section-wishlist">
+          <div class="panel-header-row">
+            <div class="panel-title">❤️ My Wishlist</div>
+          </div>
+          <div class="wishlist-grid" id="wishlistGrid"></div>
+        </div>
+
+        <!-- CALENDAR -->
+        <div class="dash-section" id="section-calendar">
+          <div class="calendar-wrap">
+            <div class="cal-header">
+              <button class="cal-nav" id="calPrev">← Prev</button>
+              <div class="cal-title" id="calTitle"></div>
+              <button class="cal-nav" id="calNext">Next →</button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-events-list" id="calEventsList"></div>
+          </div>
+        </div>
+
+        <!-- CART -->
+        <div class="dash-section" id="section-cart">
+          <div class="panel-header-row">
+            <div class="panel-title">🛒 My Cart</div>
+            <button class="btn-book" onclick="clearCart()">🗑️ Clear All</button>
+          </div>
+          <div class="cart-panel" id="cartPanel"></div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="dash-section" id="section-profile">
+          <div class="profile-card">
+            <div class="profile-avatar-lg" id="profileAvatar">HI</div>
+            <div class="profile-name" id="profileName">Hina Imran</div>
+            <div class="profile-email" id="profileEmail">hina@gmail.com</div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" id="profFirst" value="Hina" /></div>
+              <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" id="profLast" value="Imran" /></div>
+            </div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="profEmail" value="hina@gmail.com" /></div>
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-input" type="tel" id="profPhone" placeholder="+1 (555) 000-0000" /></div>
+            <div class="form-group"><label class="form-label">New Password</label><input class="form-input" type="password" id="profPass" placeholder="Leave blank to keep current" /></div>
+            <button class="btn-auth" onclick="saveProfile()">💾 Save Changes</button>
+          </div>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="dash-section" id="section-notifications">
+          <div class="panel-header-row">
+            <div class="panel-title">🔔 Notifications</div>
+            <button class="btn-book" onclick="markAllRead()">✅ Mark All Read</button>
+          </div>
+          <div class="notif-panel" id="notifPanel"></div>
+        </div>
+
+        <!-- EXPORT -->
+        <div class="dash-section" id="section-export">
+          <div class="panel-header-row"><div class="panel-title">📤 Export Data</div></div>
+          <div class="export-grid">
+            <div class="export-card" onclick="exportData('csv')"><div class="export-icon">📄</div><div class="export-name">Export CSV</div><div class="export-desc">Download stock data as spreadsheet</div></div>
+            <div class="export-card" onclick="exportData('json')"><div class="export-icon">📋</div><div class="export-name">Export JSON</div><div class="export-desc">Download all data as JSON file</div></div>
+            <div class="export-card" onclick="exportData('pdf')"><div class="export-icon">📕</div><div class="export-name">Export PDF Report</div><div class="export-desc">Download formatted stock report</div></div>
+          </div>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="panel-header-row">
+          <div class="panel-title">⚡ Quick Links</div>
+        </div>
+        <div class="quick-links-grid">
+          <a href="/pages/events.html" class="quick-link-card"><div class="ql-icon">🎫</div><div class="ql-text"><strong>Browse Events</strong><span>Find new events to stock</span></div></a>
+          <a href="/pages/payment.html" class="quick-link-card"><div class="ql-icon">💳</div><div class="ql-text"><strong>Payment Records</strong><span>View all transactions</span></div></a>
+          <a href="/pages/contact.html" class="quick-link-card"><div class="ql-icon">📞</div><div class="ql-text"><strong>Contact Support</strong><span>Get help from our team</span></div></a>
+          <div class="quick-link-card" onclick="showSection('reports')"><div class="ql-icon">📊</div><div class="ql-text"><strong>Full Reports</strong><span>Download stock reports</span></div></div>
+          <a href="/pages/event-detail.html" class="quick-link-card"><div class="ql-icon">🔍</div><div class="ql-text"><strong>Event Detail View</strong><span>Preview event pages</span></div></a>
+          <div class="quick-link-card" onclick="showSection('notifications')"><div class="ql-icon">🔔</div><div class="ql-text"><strong>Notifications</strong><span id="notifCountLabel">0 unread alerts</span></div></div>
+          <div class="quick-link-card" onclick="showSection('export')"><div class="ql-icon">📤</div><div class="ql-text"><strong>Export Data</strong><span>CSV / Excel / PDF</span></div></div>
+          <div class="quick-link-card" onclick="showSection('profile')"><div class="ql-icon">👤</div><div class="ql-text"><strong>Profile Settings</strong><span>Update your account</span></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="document.getElementById('editModal').classList.remove('open')">✕</button>
+      <div class="modal-title">✏️ Edit Stock Record</div>
+      <input type="hidden" id="editId" />
+      <div class="form-group"><label class="form-label">Event Name</label><input class="form-input" type="text" id="editName" /></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Price ($)</label><input class="form-input" type="number" id="editPrice" /></div>
+        <div class="form-group"><label class="form-label">Qty</label><input class="form-input" type="number" id="editQtyModal" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">Status</label>
+        <select class="form-input" id="editStatus"><option>Active</option><option>Low Stock</option><option>Sold Out</option><option>Cancelled</option></select>
+      </div>
+      <button class="btn-auth" onclick="saveEdit()">💾 Save Changes</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo">Ticket<span>Verse</span></div><p>The world's most trusted event booking platform.</p></div>
+      <div class="footer-col"><h4>Explore</h4><a href="/pages/events.html">All Events</a><a href="/pages/events.html">Concerts</a><a href="/pages/events.html">Sports</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="/pages/about.html">About Us</a><a href="/pages/contact.html">Contact</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Support</h4><a href="#">Help Center</a><a href="#">Refund Policy</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TicketVerse. All rights reserved.</p>
+      <div class="footer-socials"><a href="#" class="social-icon">🐦</a><a href="#" class="social-icon">📘</a><a href="#" class="social-icon">📸</a><a href="#" class="social-icon">▶️</a></div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
